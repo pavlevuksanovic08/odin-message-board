@@ -10,5 +10,6 @@ router.post('/new', controller.postMessage)
 
 router.get('/', controller.getMessages);
 
+router.get('/messages/:msgId', controller.getMessageById)
 
-module.exports = router;
+module.exports = router
