@@ -10,4 +10,12 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/', indexRouter)
 
+app.use((req, res) => {
+    res.status(404).send("Page not found")
+})
+
+app.use((err, req, res, next) => {
+    res.status(500).send(err.message)
+})
+
 app.listen(3000)
