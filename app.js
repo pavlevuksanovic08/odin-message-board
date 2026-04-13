@@ -3,6 +3,8 @@ const path = require('path')
 const indexRouter = require('./routes/indexRouter')
 const app = express()
 
+require('dotenv').config()
+
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs");
 
@@ -18,4 +20,4 @@ app.use((err, req, res, next) => {
     res.status(500).send(err.message)
 })
 
-app.listen(3000)
+app.listen(process.env.PORT || 3000)
