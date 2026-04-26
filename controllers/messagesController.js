@@ -1,25 +1,12 @@
 const { randomUUID} = require('crypto');
+const db = require("../db/queries");
 
 function generateID() {
     return randomUUID();
 }
 
-const messages = [
-  {
-    id: generateID(),
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date()
-  },
-  {
-    id: generateID(),
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date()
-  }
-];
-
-function getMessages(req, res) {
+async function getMessages(req, res) {
+    const messages = await db.getAllMessages();
     res.render('index', {messages: messages});
 }
 
@@ -27,14 +14,14 @@ function getForm(req, res) {
     res.render('new');
 }
 
-function postMessage(req, res) {
+async function postMessage(req, res) {
     const message = req.body;
-    messages.push({id: generateID(), text: message.text, user: message.user, added: new Date()})
+    await db.addMessage(message.text, message.user)
     res.redirect('/')
 }
 
-function getMessageById(req, res) {
-    const message = messages.find(m => m.id == req.params.msgId)
+async function getMessageById(req, res) {
+    const message = await db.searchMessageById(req.params.msgId);
     if(!message) throw new Error("Message not found");
     res.render('message', { msg: message});
 }
