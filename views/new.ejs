@@ -2,5 +2,10 @@
     <body>
         <h1>New message</h1>
         <%- include('form') %>
+        <% if (locals.errors) { %>
+            <% errors.forEach(error => { %>
+                <p><%= error.msg %></p>
+            <% }) %>
+        <% } %>
     </body>
 </html>
